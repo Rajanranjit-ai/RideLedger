@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RideLedger">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>RideLedger Master V3 - Uber & DiDi</title>
+</head>
+<body>
+<header class="appbar">
+  <div>
+    <div class="eyebrow">RIDESHARE BOOKKEEPING</div>
+    <h1>RideLedger <small style="font-size:12px;color:#6b7280">Master V3</small></h1>
+  </div>
+  <button id="backupBtn" class="secondary small">Backup</button>
+</header>
+
+<main>
+<section class="hero card">
+  <div>
+    <h2>Uber + DiDi Dashboard</h2>
+    <p>Import statements, scan receipts, track expenses and prepare a quarterly GST/BAS estimate.</p>
+  </div>
+  <div class="period">
+    <label>View month
+      <input id="monthFilter" type="month">
+    </label>
+  </div>
+</section>
+
+<section class="card compact">
+  <div class="filter-pills" id="rangeFilters">
+    <button class="pill active" data-range="month">This Month</button>
+    <button class="pill" data-range="week">This Week</button>
+    <button class="pill" data-range="quarter">Quarter</button>
+    <button class="pill" data-range="fy">Financial Year</button>
+    <button class="pill" data-range="all">All Time</button>
+  </div>
+</section>
+
+<section class="card intelligence">
+  <div class="section-row">
+    <div>
+      <div class="eyebrow">REAL TAKE-HOME</div>
+      <div id="realTakeHome" class="hero-number">$0.00</div>
+    </div>
+    <div class="score-box"><span>Driver Score</span><strong id="driverScore">--</strong></div>
+  </div>
+  <div class="intel-grid">
+    <div><span>Gross Income</span><strong id="intelGross">$0.00</strong></div>
+    <div><span>Platform Fees</span><strong id="intelFees">$0.00</strong></div>
+    <div><span>Other Expenses</span><strong id="intelOtherExp">$0.00</strong></div>
+    <div><span>GST Reserve</span><strong id="intelGST">$0.00</strong></div>
+    <div><span>Real Take-Home</span><strong id="intelNet">$0.00</strong></div>
+    <div><span>Best Platform</span><strong id="bestPlatform">--</strong></div>
+  </div>
+  <p id="smartInsight" class="insight">Import data to see your smart insight.</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><span>Uber Gross</span><strong id="uberGross">$0.00</strong></div>
+  <div class="stat"><span>DiDi Gross</span><strong id="didiGross">$0.00</strong></div>
+  <div class="stat"><span>Business Expenses</span><strong id="expensesTotal">$0.00</strong></div>
+  <div class="stat"><span>Estimated Net</span><strong id="netTotal">$0.00</strong></div>
+</section>
+
+<section class="card">
+  <h2>Import & Capture</h2>
+  <div class="action-grid">
+    <label class="big-action">
+      <input id="uberPdfInput" type="file" accept="application/pdf" hidden>
+      <span>📄</span><b>Import Uber PDF</b><small>Weekly / monthly / annual</small>
+    </label>
+    <label class="big-action">
+      <input id="didiPdfInput" type="file" accept="application/pdf" hidden>
+      <span>📄</span><b>Import DiDi PDF</b><small>Monthly tax summary</small>
+    </label>
+    <label class="big-action">
+      <input id="bankPdfInput" type="file" accept="application/pdf" hidden>
+      <span>🏦</span><b>Import Bank PDF</b><small>Extract text + review</small>
+    </label>
+    <label class="big-action">
+      <input id="receiptInput" type="file" accept="image/*" capture="environment" hidden>
+      <span>📷</span><b>Scan Receipt</b><small>Use iPhone camera</small>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-row">
+    <h2>Add Manually</h2>
+    <button id="addManualBtn" class="secondary">+ Transaction</button>
+  </div>
+  <p class="muted">Useful when a statement format cannot be read automatically.</p>
+</section>
+
+<section class="card bas-card">
+  <div class="section-row">
+    <div>
+      <h2>Quarterly GST / BAS Estimate</h2>
+      <p id="quarterLabel" class="muted"></p>
+    </div>
+    <button id="basInfoBtn" class="secondary">How it works</button>
+  </div>
+  <div class="bas-grid">
+    <div><span>G1 Total Sales</span><strong id="g1">$0.00</strong></div>
+    <div><span>1A GST on Sales</span><strong id="oneA">$0.00</strong></div>
+    <div><span>1B GST Credits</span><strong id="oneB">$0.00</strong></div>
+    <div><span>Estimated GST Payable</span><strong id="gstPayable">$0.00</strong></div>
+  </div>
+  <p class="warning">Bookkeeping estimate only. Review statement classifications, source invoices and your actual BAS before lodging.</p>
+</section>
+
+<section class="card">
+  <div class="section-row">
+    <div>
+      <h2>Reports & Accountant Pack</h2>
+      <p class="muted">Includes Uber, DiDi, expenses, G1, 1A, 1B and estimated GST payable.</p>
+    </div>
+    <div class="row-actions report-actions">
+      <button id="downloadPdfBtn">Download Full PDF</button>
+      <button id="accountantPackBtn" class="secondary">Accountant Pack</button>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-row">
+    <h2>Transactions</h2>
+    <div class="row-actions">
+      <button id="exportCsvBtn" class="secondary">Export CSV</button>
+      <button id="clearDataBtn" class="danger-lite">Clear</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Platform</th><th>Description</th><th>Gross/Amount</th><th>GST</th></tr></thead>
+      <tbody id="txBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Receipts</h2>
+  <div id="receiptList" class="receipt-list"></div>
+</section>
+
+<p class="privacy">Data is stored on this device in your browser. Use Backup regularly.</p>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="section-row">
+      <h2 id="modalTitle">Review</h2>
+      <button id="closeModalBtn" class="icon-btn">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs" type="module"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
